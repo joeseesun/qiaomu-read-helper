@@ -1,0 +1,24 @@
+interface:
+  display_name: "Qiaomu Read Helper"
+  short_description: "把章节共读、飞书批注回复和乔木风格读书笔记串成一套流程"
+  default_prompt: "Use $qiaomu-read-helper to create a chapter reading doc in Feishu, then read my comments and bold highlights, reply with short insights, and write a Qiaomu-style reading note."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "claude"
+    - "generic"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
+  degradation:
+    openai: "metadata-adapter"
+    claude: "neutral-source-plus-adapter"
+    generic: "neutral-source"
