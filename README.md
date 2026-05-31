@@ -1,8 +1,47 @@
 # qiaomu-read-helper
 
 > 把一本书读成一场持续对话：按章节创建飞书文档，让用户批注、加粗和提问，再由 AI 结合原文上下文逐条回应，并沉淀成乔木风格读书笔记。
+> Turn a book into an ongoing Feishu-based reading dialogue: chapter docs, human highlights, contextual AI replies, and Qiaomu-style reading notes.
+
+[![GitHub stars](https://img.shields.io/github/stars/joeseesun/qiaomu-read-helper?style=flat-square)](https://github.com/joeseesun/qiaomu-read-helper/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/joeseesun/qiaomu-read-helper?style=flat-square)](https://github.com/joeseesun/qiaomu-read-helper/commits/main)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-qiaomu-purple?style=flat-square)](SKILL.md)
+
+**[中文](#中文) | [English](#english)**
+
+---
+
+<a name="中文"></a>
+
+## 中文
 
 `qiaomu-read-helper` 适合深读一本书，而不是快速扫一份摘要。它把“章节文本 -> 飞书批注 -> AI 点评 -> 个人读书笔记”变成一套可重复流程，让每一章都留下可追问、可复盘、可继续生长的阅读痕迹。
+
+## 首屏预览
+
+你读完一章后，飞书里会出现这样的回应：
+
+```text
+用户评论：
+“你的叙事逻辑会影响你的行为”
+
+原文 quote：
+“夏虫”如何构想宇宙，宇宙并不在意；但“夏虫”构想宇宙的叙事逻辑，却引导着他们自身的行为逻辑。
+
+AI 回复：
+这就是全章很核心的一句。人不只是被现实塑造，也被自己讲述现实的方式塑造。相信循环，就倾向顺应和等待；相信线性进步，就倾向改造和革命。叙事不是装饰，它会变成行动脚本。
+```
+
+加粗重点旁边也会新增短评：
+
+```text
+加粗原文：
+山水交错、多元生境的过渡地带，是重要的制度创生地，是解读人类历史演化动力机制的核心线索。
+
+AI 点评：
+这是本章可以反复带走的一条方法论：不要只盯文明中心，也要看过渡带。中心保存秩序，过渡带制造新组合；历史演化的动力常常来自后者。
+```
 
 ## 为什么值得用
 
@@ -22,6 +61,12 @@ npx skills add joeseesun/qiaomu-read-helper
 
 ```bash
 ls ~/.agents/skills/qiaomu-read-helper
+```
+
+如果你维护的是本地 skill 目录，也可以直接 clone：
+
+```bash
+git clone https://github.com/joeseesun/qiaomu-read-helper.git ~/.agents/skills/qiaomu-read-helper
 ```
 
 ## 你可以这样说
@@ -107,6 +152,18 @@ Drafted reading note:
 《读〈河山〉第一章：尺度、过渡带与人的意义》
 ```
 
+## 读书笔记会长什么样
+
+默认不是“章节摘要”，而是一篇站在用户视角的阅读沉淀：
+
+```markdown
+# 读《河山》第一章：尺度、过渡带与人的意义
+
+这一章最先改变我的，是尺度。作者不是从王朝、人物或制度开始，而是把我拉到地质时间里：板块挤压、青藏高原隆起、河流改道、季风形成。
+
+我以前更容易把文明理解成“人创造出来的东西”。这一章提醒我，文明首先是在自然给定的边界里长出来的。河流不是背景，山脉不是地图上的线，它们是历史问题的生成器。
+```
+
 ## 推荐共读方式
 
 1. 让 AI 创建本章飞书文档。
@@ -128,6 +185,21 @@ Drafted reading note:
 | 本地图书路径 | 否 | 用户可直接提供，也可先下载 |
 | `qiaomu-ebook-downloader` | 否 | 未下载图书时使用 |
 | `qiaomu-writer` | 否 | 写读书笔记时增强乔木风格 |
+
+## 发布与安装验证
+
+发布者可以用 `qiaomu-skill-publisher` 检查这个 skill：
+
+```bash
+python3 ~/.claude/skills/qiaomu-skill-publisher/scripts/publish_skill.py ~/.agents/skills/qiaomu-read-helper --dry-run
+```
+
+安装者可以验证 skill 是否可发现：
+
+```bash
+npx skills add joeseesun/qiaomu-read-helper
+ls ~/.agents/skills/qiaomu-read-helper
+```
 
 ## Troubleshooting
 
@@ -171,3 +243,37 @@ Drafted reading note:
 ## License
 
 MIT
+
+---
+
+<a name="english"></a>
+
+## English
+
+`qiaomu-read-helper` is a reusable agent skill for slow, contextual reading.
+
+It turns each chapter into a Feishu document, lets the reader highlight, underline, and comment while reading, then asks the AI to return to the exact quote and surrounding context before replying. The final output can be a Qiaomu-style reading note written from the reader's point of view.
+
+### Install
+
+```bash
+npx skills add joeseesun/qiaomu-read-helper
+```
+
+### Typical Prompts
+
+- "Use qiaomu-read-helper to read chapter 1 of this book with me."
+- "Create a Feishu doc for the next chapter."
+- "I finished reading. Read my comments and bold highlights, then reply."
+- "Write a reading note from my highlights and comments."
+
+### Requirements
+
+- `lark-cli` from [larksuite/cli](https://github.com/larksuite/cli)
+- A configured Feishu/Lark app profile
+- Document read and comment permissions
+- A local EPUB/PDF book file, or another skill that can download it
+
+### Safety Notes
+
+This skill creates and updates Feishu documents and comments. It does not delete documents, resolve comments, transfer ownership, or open public sharing unless explicitly requested.
